@@ -8,9 +8,9 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <AssemblyName>QuickVoice</AssemblyName>
     <RootNamespace>QuickVoice</RootNamespace>
-    <Version>1.0.0</Version>
-    <AssemblyVersion>1.0.0.0</AssemblyVersion>
-    <FileVersion>1.0.0.0</FileVersion>
+    <Version>1.0.1</Version>
+    <AssemblyVersion>1.0.1.0</AssemblyVersion>
+    <FileVersion>1.0.1.0</FileVersion>
     <Product>QuickVoice</Product>
     <Title>QuickVoice Push-to-Talk Voice Input</Title>
     <Description>Lightweight Windows push-to-talk voice input tool using DashScope ASR over TLS WebSocket.</Description>
