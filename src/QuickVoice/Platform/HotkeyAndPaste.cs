@@ -139,15 +139,23 @@ internal static class TextInjector
     private const ushort VkControl = 0x11;
     private const ushort VkV = 0x56;
     private const ushort VkMenu = 0x12;
+    private const ushort VkMaskKey = 0xE8; // Unassigned virtual key used to suppress solo Alt menu activation
 
-    // Pre-built immutable SendInput sequence (release Alt first to avoid menu activation).
+    // Pure Ctrl+V sequence with hardware scan codes.
+    // Never emit an unconditional VK_MENU key-up: orphan Alt events trigger menu/KeyTips mode in Win11 Notepad.
     private static readonly Input[] PasteSequence =
     [
-        KeyInput(VkMenu, KeyEventFKeyUp),
         KeyInput(VkControl, 0),
         KeyInput(VkV, 0),
         KeyInput(VkV, KeyEventFKeyUp),
         KeyInput(VkControl, KeyEventFKeyUp),
+    ];
+
+    private static readonly Input[] ReleaseAltSequence =
+    [
+        KeyInput(VkMaskKey, 0),
+        KeyInput(VkMaskKey, KeyEventFKeyUp),
+        KeyInput(VkMenu, KeyEventFKeyUp),
     ];
 
     private static readonly int InputStructSize = Marshal.SizeOf<Input>();
@@ -195,7 +203,15 @@ internal static class TextInjector
             return;
         }
 
-        await Task.Delay(25);
+        await Task.Delay(30);
+
+        // Only release Alt (with mask key 0xE8) if Alt is actually still physically pressed.
+        if ((GetAsyncKeyState(VkMenu) & 0x8000) != 0)
+        {
+            SendInput((uint)ReleaseAltSequence.Length, ReleaseAltSequence, InputStructSize);
+            await Task.Delay(10);
+        }
+
         var sent = SendInput((uint)PasteSequence.Length, PasteSequence, InputStructSize);
         if (sent != PasteSequence.Length)
         {
@@ -234,7 +250,7 @@ internal static class TextInjector
             ki = new KeyboardInput
             {
                 wVk = vk,
-                wScan = 0,
+                wScan = (ushort)MapVirtualKey(vk, 0),
                 dwFlags = flags,
                 time = 0,
                 dwExtraInfo = IntPtr.Zero
@@ -279,4 +295,10 @@ internal static class TextInjector
 
     [DllImport("user32.dll", SetLastError = true)]
     private static extern uint SendInput(uint nInputs, Input[] pInputs, int cbSize);
+
+    [DllImport("user32.dll")]
+    private static extern short GetAsyncKeyState(int vKey);
+
+    [DllImport("user32.dll")]
+    private static extern uint MapVirtualKey(uint uCode, uint uMapType);
 }
