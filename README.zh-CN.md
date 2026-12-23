@@ -84,9 +84,27 @@
 ## 隐私与日志
 
 - 不向硬盘保存录音；未按住热键时不会上传任何音频数据。
-- `quick-voice.log`（超过 2 MB 自动轮转）仅记录运行状态、耗时、Token 用量与错误信息，绝不记录 API Key 或识别出的文本内容。
+- 按住热键时，音频仅通过加密 `wss://` 从本机直连你配置的 ASR 服务（默认阿里云百炼），使用你自己的 API Key。
+- 本项目**不收集任何遥测、统计或个人数据**，也不会向开发者或任何未配置的第三方传输任何数据。
+- `quick-voice.log`（超过 2 MB 自动轮转）仅保存在本机，只记录运行状态、耗时、Token 用量与错误信息，绝不记录 API Key 或识别出的文本内容。
+
+## 代码签名政策（Code Signing Policy）
+
+Free code signing provided by [SignPath.io](https://signpath.io/), certificate by [SignPath Foundation](https://signpath.org/).（申请中；获批后，由 GitHub 官方托管环境构建的 Release 安装包将通过 SignPath 自动签名。）
+
+### 团队角色
+
+- **作者 / 提交者（Committers）**：[@rio-csharp](https://github.com/rio-csharp)
+- **代码审核（Reviewers）**：[@rio-csharp](https://github.com/rio-csharp)
+- **签名审批（Approvers）**：[@rio-csharp](https://github.com/rio-csharp)
+
+所有仓库管理员均启用 GitHub 双因素认证（MFA）。
 
 ## 卸载清理
 
 1. 先在托盘菜单取消勾选 **开机自启**（会自动删除 `QuickVoice` 计划任务），退出后直接删除文件夹即可。
 2. 或者直接运行 `.\uninstall.ps1`（加 `-RemoveFolder` 会连同目录一起清理）。
+
+## 许可证
+
+[MIT](LICENSE)

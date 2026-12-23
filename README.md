@@ -84,9 +84,27 @@ Run `.\build-all.ps1` to produce all three release packages under `dist\`:
 ## Privacy & Logging
 
 - No audio is written to disk and no voice data leaves the machine unless you hold the hotkey.
-- `quick-voice.log` (auto-rotated at 2 MB) records lifecycle events, latency, token counts, and errors only — never your API key or recognized text.
+- When you hold the hotkey, audio is sent directly from your computer to your configured ASR endpoint (DashScope by default) over TLS (`wss://`) using your own API key.
+- This project collects **no telemetry, analytics, or personal data**, and sends **no data to the developer or any third party** other than your configured ASR endpoint.
+- `quick-voice.log` (auto-rotated at 2 MB) stays strictly on your local disk and records lifecycle events, latency, token counts, and errors only — never your API key or recognized text.
+
+## Code Signing Policy
+
+Free code signing provided by [SignPath.io](https://signpath.io/), certificate by [SignPath Foundation](https://signpath.org/). *(Application pending / upon approval, release binaries built on GitHub-hosted runners will be signed via SignPath.)*
+
+### Project Roles
+
+- **Author / Committers**: [@rio-csharp](https://github.com/rio-csharp)
+- **Reviewers**: [@rio-csharp](https://github.com/rio-csharp)
+- **Approvers**: [@rio-csharp](https://github.com/rio-csharp)
+
+All repository administrators use GitHub multi-factor authentication (MFA).
 
 ## Uninstall
 
 1. Uncheck **Auto-start** in the tray menu (automatically deletes the `QuickVoice` scheduled task), exit, and delete the folder.
 2. Or run `.\uninstall.ps1` (add `-RemoveFolder` to remove the directory as well).
+
+## License
+
+[MIT](LICENSE)
