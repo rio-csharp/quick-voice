@@ -25,15 +25,15 @@
   </ItemGroup>
 
   <ItemGroup>
-    <None Update="config.json" Condition="Exists('config.json')">
+    <None Include="..\..\config\config.example.json" Link="config.example.json">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
       <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
     </None>
-    <None Update="config.example.json">
+    <None Include="..\..\config\config.json" Link="config.json" Condition="Exists('..\..\config\config.json')">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
       <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
     </None>
-    <None Update="replace.txt">
+    <None Include="..\..\config\replace.txt" Link="replace.txt">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
       <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
     </None>

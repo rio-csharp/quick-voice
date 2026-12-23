@@ -24,11 +24,11 @@ jobs:
 
       - name: Prepare clean default config
         shell: pwsh
-        run: Copy-Item config.example.json config.json
+        run: Copy-Item config\config.example.json config\config.json
 
       - name: Build all three packages
         shell: pwsh
-        run: .\build-all.ps1
+        run: .\scripts\build-all.ps1
 
       - name: Archive packages and compute SHA-256
         shell: pwsh

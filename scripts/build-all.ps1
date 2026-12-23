@@ -4,7 +4,8 @@
 #   3. dist/net48                  (.NET Framework 4.8 - runs on stock Win10/11)
 
 $ErrorActionPreference = 'Stop'
-$root = Split-Path -Parent $MyInvocation.MyCommand.Path
+$root = Split-Path -Parent $PSScriptRoot
+$project = Join-Path $root 'src\QuickVoice\QuickVoice.csproj'
 $dist = Join-Path $root 'dist'
 $fddOut = Join-Path $dist 'dotnet-fdd'
 $scOut = Join-Path $dist 'dotnet-self-contained'
@@ -21,17 +22,17 @@ function Invoke-Dotnet([string[]]$ArgsList) {
 
 Write-Output "=== [1/3] Building .NET 10 framework-dependent single-file ==="
 if (Test-Path $fddOut) { Remove-Item -Recurse -Force $fddOut }
-Invoke-Dotnet @('publish', '-c', 'Release', '-f', 'net10.0-windows', '-r', 'win-x64', '--self-contained', 'false',
+Invoke-Dotnet @('publish', $project, '-c', 'Release', '-f', 'net10.0-windows', '-r', 'win-x64', '--self-contained', 'false',
     '-p:PublishSingleFile=true', '-p:DebugType=none', '-p:DebugSymbols=false', '-o', $fddOut)
 
 Write-Output "`n=== [2/3] Building .NET 10 self-contained single-file ==="
 if (Test-Path $scOut) { Remove-Item -Recurse -Force $scOut }
-Invoke-Dotnet @('publish', '-c', 'Release', '-f', 'net10.0-windows', '-r', 'win-x64', '--self-contained', 'true',
+Invoke-Dotnet @('publish', $project, '-c', 'Release', '-f', 'net10.0-windows', '-r', 'win-x64', '--self-contained', 'true',
     '-p:PublishSingleFile=true', '-p:EnableCompressionInSingleFile=true', '-p:DebugType=none', '-p:DebugSymbols=false', '-o', $scOut)
 
 Write-Output "`n=== [3/3] Building .NET Framework 4.8 ==="
 if (Test-Path $net48Out) { Remove-Item -Recurse -Force $net48Out }
-Invoke-Dotnet @('build', '-c', 'Release', '-f', 'net48', '-p:DebugType=none', '-p:DebugSymbols=false', '-o', $net48Out)
+Invoke-Dotnet @('build', $project, '-c', 'Release', '-f', 'net48', '-p:DebugType=none', '-p:DebugSymbols=false', '-o', $net48Out)
 
 Write-Output "`n=== Package Summary ==="
 foreach ($dir in @($fddOut, $scOut, $net48Out)) {

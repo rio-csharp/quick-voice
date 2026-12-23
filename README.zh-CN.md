@@ -35,7 +35,7 @@
 
 ## 配置说明（`config.json`）
 
-完整模板见 [`config.example.json`](config.example.json)：
+完整模板见 [`config/config.example.json`](config/config.example.json)：
 
 | 字段 | 说明 | 默认值 |
 | --- | --- | --- |
@@ -75,11 +75,27 @@
 
 ## 编译与打包
 
-运行 `.\build-all.ps1`，一次生成三个发布包到 `dist\` 目录：
+运行 `.\scripts\build-all.ps1`，一次生成三个发布包到 `dist\` 目录：
 
 - `dist\dotnet-fdd` — `.NET 10` 直出单文件（约 240 KB，需安装 `.NET 10` Desktop Runtime）
 - `dist\dotnet-self-contained` — `.NET 10` 自包含压缩单文件（约 49 MB，无需安装环境）
-- `dist\net48` — `.NET Framework 4.8`（约 80 KB，Win10/11 系统自带运行时；分发时需保留同目录的 `QuickVoice.exe.config`）
+- `dist\net48` — `.NET Framework 4.8`（约 85 KB，Win10/11 系统自带运行时；分发时需保留同目录的 `QuickVoice.exe.config`）
+
+## 目录结构
+
+```text
+quick-voice/
+├── src/QuickVoice/
+│   ├── Program.cs                 # 入口与托盘调度
+│   ├── App/                       # Config、Localization、ThemeSupport
+│   ├── Audio/                     # winmm PCM16 采集与预录音环形缓冲
+│   ├── Asr/                       # DashScope 双工 WebSocket 客户端
+│   ├── Platform/                  # 全局热键、粘贴注入、任务计划、net48 兼容层
+│   └── UI/                        # 不抢焦点的悬浮状态条
+├── config/                        # config.example.json 与 replace.txt
+├── scripts/                       # build-all.ps1 与 uninstall.ps1
+└── .github/workflows/             # CI 自动构建与发布工作流
+```
 
 ## 隐私与日志
 
@@ -103,7 +119,7 @@ Free code signing provided by [SignPath.io](https://signpath.io/), certificate b
 ## 卸载清理
 
 1. 先在托盘菜单取消勾选 **开机自启**（会自动删除 `QuickVoice` 计划任务），退出后直接删除文件夹即可。
-2. 或者直接运行 `.\uninstall.ps1`（加 `-RemoveFolder` 会连同目录一起清理）。
+2. 或者直接运行 `.\scripts\uninstall.ps1`（加 `-RemoveFolder` 会连同目录一起清理）。
 
 ## 许可证
 

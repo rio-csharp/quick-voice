@@ -18,7 +18,7 @@ Remove-ItemProperty -Path 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Run' 
 Write-Output "Done. Auto-start entries removed."
 
 if ($RemoveFolder) {
-    $root = Split-Path -Parent $MyInvocation.MyCommand.Path
+    $root = Split-Path -Parent $PSScriptRoot
     Write-Output "Removing folder: $root"
     Start-Process -FilePath 'cmd.exe' -ArgumentList "/c timeout /t 1 /nobreak >nul & rmdir /s /q `"$root`"" -WindowStyle Hidden
 } else {

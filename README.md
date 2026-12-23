@@ -35,7 +35,7 @@ Minimal Windows push-to-talk voice input tool powered by Alibaba Cloud Bailian (
 
 ## Configuration (`config.json`)
 
-See [`config.example.json`](config.example.json) for a full template:
+See [`config/config.example.json`](config/config.example.json) for a full template:
 
 | Field | Description | Default |
 | --- | --- | --- |
@@ -75,11 +75,27 @@ For lower latency, add `dashscope.aliyuncs.com` (or `*.aliyuncs.com`) to your pr
 
 ## Build & Publish
 
-Run `.\build-all.ps1` to produce all three release packages under `dist\`:
+Run `.\scripts\build-all.ps1` to produce all three release packages under `dist\`:
 
 - `dist\dotnet-fdd` — `.NET 10` framework-dependent single-file (~240 KB; requires `.NET 10` Desktop Runtime)
 - `dist\dotnet-self-contained` — `.NET 10` self-contained compressed single-file (~49 MB; zero prerequisites)
-- `dist\net48` — `.NET Framework 4.8` (~80 KB; runs on stock Windows 10/11 — keep `QuickVoice.exe.config` beside `QuickVoice.exe`)
+- `dist\net48` — `.NET Framework 4.8` (~85 KB; runs on stock Windows 10/11 — keep `QuickVoice.exe.config` beside `QuickVoice.exe`)
+
+## Project Structure
+
+```text
+quick-voice/
+├── src/QuickVoice/
+│   ├── Program.cs                 # Entry point & tray orchestration
+│   ├── App/                       # Config, Localization, ThemeSupport
+│   ├── Audio/                     # winmm PCM16 capture + pre-roll ring buffer
+│   ├── Asr/                       # DashScope duplex WebSocket client
+│   ├── Platform/                  # Hotkey hook, paste injector, Task Scheduler, net48 shims
+│   └── UI/                        # Non-focus-stealing status overlay
+├── config/                        # config.example.json & replace.txt
+├── scripts/                       # build-all.ps1 & uninstall.ps1
+└── .github/workflows/             # CI build & release automation
+```
 
 ## Privacy & Logging
 
@@ -103,7 +119,7 @@ All repository administrators use GitHub multi-factor authentication (MFA).
 ## Uninstall
 
 1. Uncheck **Auto-start** in the tray menu (automatically deletes the `QuickVoice` scheduled task), exit, and delete the folder.
-2. Or run `.\uninstall.ps1` (add `-RemoveFolder` to remove the directory as well).
+2. Or run `.\scripts\uninstall.ps1` (add `-RemoveFolder` to remove the directory as well).
 
 ## License
 
