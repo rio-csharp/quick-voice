@@ -1,0 +1,28 @@
+{
+  "api_key": "",
+  "ws_url": "wss://dashscope.aliyuncs.com/api-ws/v1/inference",
+  "model": "qwen-audio-3.1-asr-flash-message",
+  "models": [
+    {
+      "id": "qwen-audio-3.1-asr-flash-message",
+      "name": "Qwen3.1 Message",
+      "description": "~0.29 CNY/hr, built-in filler cleanup, final text only (~380ms after release)",
+      "ws_url": "",
+      "api_key": ""
+    },
+    {
+      "id": "fun-asr-realtime-2026-02-28",
+      "name": "Fun-ASR Realtime",
+      "description": "~1.19 CNY/hr, live streaming interim text, fastest (~260ms after release)",
+      "ws_url": "",
+      "api_key": ""
+    }
+  ],
+  "hotkey": "RControlKey",
+  "language": "auto",
+  "hold_threshold_ms": 120,
+  "pre_roll_ms": 250,
+  "restore_clipboard": true,
+  "clipboard_restore_delay_ms": 180,
+  "max_silence_seconds": 20
+}

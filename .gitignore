@@ -1,0 +1,19 @@
+# Secrets and local user settings
+config.json
+*.log
+*.log.old
+*.tmp
+
+# Build outputs
+bin/
+obj/
+dist/
+publish/
+
+# IDE and OS files
+.vs/
+*.user
+*.suo
+*.pdb
+Thumbs.db
+Desktop.ini

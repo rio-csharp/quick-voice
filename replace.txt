@@ -1,0 +1,4 @@
+# One deterministic replacement rule per line: wrong=right (reloads automatically, no restart needed)
+# Examples:
+# type script=TypeScript
+# kuber netes=Kubernetes
