@@ -86,12 +86,12 @@
 ```text
 quick-voice/
 ├── src/QuickVoice/
-│   ├── Program.cs                 # 入口与托盘调度
-│   ├── App/                       # Config、Localization、ThemeSupport
+│   ├── Program.cs                 # 入口与全局异常兜底
+│   ├── App/                       # VoiceAppContext、DictationController、Config、Localization、ThemeSupport
 │   ├── Audio/                     # winmm PCM16 采集与预录音环形缓冲
 │   ├── Asr/                       # DashScope 双工 WebSocket 客户端
 │   ├── Platform/                  # 全局热键、粘贴注入、任务计划、net48 兼容层
-│   └── UI/                        # 不抢焦点的悬浮状态条
+│   └── UI/                        # TrayController 与不抢焦点的 StatusOverlay
 ├── config/                        # config.example.json 与 replace.txt
 ├── scripts/                       # build-all.ps1 与 uninstall.ps1
 └── .github/workflows/             # CI 自动构建与发布工作流

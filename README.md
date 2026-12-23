@@ -86,12 +86,12 @@ Run `.\scripts\build-all.ps1` to produce all three release packages under `dist\
 ```text
 quick-voice/
 ├── src/QuickVoice/
-│   ├── Program.cs                 # Entry point & tray orchestration
-│   ├── App/                       # Config, Localization, ThemeSupport
+│   ├── Program.cs                 # Entry point & global exception handlers
+│   ├── App/                       # VoiceAppContext, DictationController, Config, Localization, ThemeSupport
 │   ├── Audio/                     # winmm PCM16 capture + pre-roll ring buffer
 │   ├── Asr/                       # DashScope duplex WebSocket client
 │   ├── Platform/                  # Hotkey hook, paste injector, Task Scheduler, net48 shims
-│   └── UI/                        # Non-focus-stealing status overlay
+│   └── UI/                        # TrayController & non-focus-stealing StatusOverlay
 ├── config/                        # config.example.json & replace.txt
 ├── scripts/                       # build-all.ps1 & uninstall.ps1
 └── .github/workflows/             # CI build & release automation
